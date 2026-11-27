@@ -1,0 +1,252 @@
+{
+  "runId": "run-mwzj3f9y",
+  "mode": "replay",
+  "model": "deterministic-replay",
+  "scenarioRev": 1,
+  "outcome": "AGREED_RELOCATE",
+  "engineStatus": "RELOCATE",
+  "finalTerms": {
+    "placements": [
+      {
+        "rackId": "A5",
+        "bay": "B1"
+      },
+      {
+        "rackId": "A6",
+        "bay": "B2"
+      },
+      {
+        "rackId": "A7",
+        "bay": "B3"
+      },
+      {
+        "rackId": "A8",
+        "bay": "B4"
+      }
+    ],
+    "commissioningLeadDays": 7,
+    "partialAcceptance": true,
+    "depositAmount": 2000000,
+    "depositRefused": false,
+    "depositDay": 0,
+    "depositPosition": "before",
+    "quoteOverride": null,
+    "receiptDays": {}
+  },
+  "records": [
+    {
+      "agent": "operations",
+      "phase": "evidence",
+      "evidenceIds": [
+        "SITE-A-SCH:R1",
+        "SITE-A-SCH:R2",
+        "SITE-A-SCH:R3",
+        "SITE-B-CAP:R2",
+        "QUO-SUP-0147:L1",
+        "QUO-SUP-0147:L3"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Eight racks installed at Site A, unpowered until 01 Feb. A5, A6, A7, A8 movable; bays B1, B2, B3, B4 free at Site B. Four-rack move quoted $70,000, nominal 7-day commissioning.",
+      "eventIds": [],
+      "objectionRaised": null,
+      "seq": 1,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 400
+    },
+    {
+      "agent": "treasury",
+      "phase": "evidence",
+      "evidenceIds": [
+        "TRY-POL-2027:§1",
+        "TRY-POL-2027:§2",
+        "QUO-SUP-0147:L1"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Opening cash $100,000; minimum $50,000 after every settlement. Opening proposal: $20,000 below minimum immediately after relocation (PAY-REL-001, Mon 04 Jan 2027, not recovered in window).",
+      "eventIds": [
+        "PAY-REL-001"
+      ],
+      "objectionRaised": null,
+      "seq": 2,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 800
+    },
+    {
+      "agent": "lab",
+      "phase": "evidence",
+      "evidenceIds": [
+        "MSA-CUST-2026:§4.2",
+        "AMD-LAB-01:§2.1",
+        "AMD-LAB-01:§2.3",
+        "AMD-LAB-01:§3.1",
+        "LAB-AUTH-03:R1"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Signed contract bills only after all eight racks are accepted. Unsigned amendment offers $6,000/rack/week on partial acceptance. Prepayment authority $20,000.",
+      "eventIds": [],
+      "objectionRaised": null,
+      "seq": 3,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 1200
+    },
+    {
+      "agent": "operations",
+      "phase": "propose",
+      "evidenceIds": [
+        "QUO-SUP-0147:L1",
+        "QUO-SUP-0147:L3",
+        "SITE-B-CAP:R2"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Move A5, A6, A7, A8 to B1, B2, B3, B4 on 04 Jan: installed day +1, powered day +2, commissioned after 7 days. Cost $70,000 upfront.",
+      "eventIds": [
+        "PAY-REL-001",
+        "PHY-MOV-001",
+        "PHY-COM-B01"
+      ],
+      "objectionRaised": null,
+      "seq": 4,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 1600
+    },
+    {
+      "agent": "lab",
+      "phase": "check",
+      "evidenceIds": [
+        "MSA-CUST-2026:§4.2",
+        "AMD-LAB-01:§2.1",
+        "AMD-LAB-01:§2.3"
+      ],
+      "changedFields": [
+        {
+          "field": "partial_acceptance",
+          "from": "false",
+          "to": "true"
+        }
+      ],
+      "objectionAnswered": null,
+      "summary": "signed terms give $0 before full acceptance. With partial acceptance, weeks 2–4 billable: $72,000 early-service charges.",
+      "eventIds": [
+        "INV-ES-W2",
+        "INV-ES-W3",
+        "INV-ES-W4"
+      ],
+      "objectionRaised": null,
+      "seq": 5,
+      "scenarioRev": 1,
+      "proposalVersion": 1,
+      "tMs": 2000
+    },
+    {
+      "agent": "operations",
+      "phase": "verify_schedule",
+      "evidenceIds": [
+        "OPS-COMM-07:R1"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Crew plan confirms 7-day commissioning. Schedule unchanged.",
+      "eventIds": [
+        "PHY-COM-B01"
+      ],
+      "objectionRaised": null,
+      "seq": 6,
+      "scenarioRev": 1,
+      "proposalVersion": 1,
+      "tMs": 2400
+    },
+    {
+      "agent": "treasury",
+      "phase": "evaluate",
+      "evidenceIds": [
+        "TRY-POL-2027:§2",
+        "QUO-SUP-0147:L1"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "$20,000 below minimum immediately after relocation (PAY-REL-001, Mon 04 Jan 2027, until RCV-ES-W2 (Sun 17 Jan 2027)).",
+      "objectionRaised": "$20,000 below minimum immediately after relocation (PAY-REL-001, Mon 04 Jan 2027, until RCV-ES-W2 (Sun 17 Jan 2027)).",
+      "eventIds": [
+        "PAY-REL-001",
+        "RCV-ES-W2"
+      ],
+      "seq": 7,
+      "scenarioRev": 1,
+      "proposalVersion": 1,
+      "tMs": 2800
+    },
+    {
+      "agent": "lab",
+      "phase": "respond",
+      "evidenceIds": [
+        "AMD-LAB-01:§3.1",
+        "LAB-AUTH-03:R1"
+      ],
+      "changedFields": [
+        {
+          "field": "deposit_amount",
+          "from": "$0",
+          "to": "$20,000"
+        }
+      ],
+      "objectionAnswered": "$20,000 below minimum immediately after relocation (PAY-REL-001, Mon 04 Jan 2027, until RCV-ES-W2 (Sun 17 Jan 2027)).",
+      "summary": "Offer $20,000 prepayment settled 04 Jan before the supplier payment, credited against the earliest invoices.",
+      "eventIds": [
+        "RCV-DEP-001"
+      ],
+      "objectionRaised": null,
+      "seq": 8,
+      "scenarioRev": 1,
+      "proposalVersion": 2,
+      "tMs": 3200
+    },
+    {
+      "agent": "treasury",
+      "phase": "evaluate",
+      "evidenceIds": [
+        "TRY-POL-2027:§2"
+      ],
+      "changedFields": [],
+      "objectionAnswered": "$20,000 below minimum immediately after relocation (PAY-REL-001, Mon 04 Jan 2027, until RCV-ES-W2 (Sun 17 Jan 2027)).",
+      "summary": "Holds minimum cash at every event (lowest headroom $0 at PAY-REL-001). End-of-window +$2,000 vs Wait.",
+      "objectionRaised": null,
+      "eventIds": [
+        "PAY-REL-001",
+        "WIN-CLOSE"
+      ],
+      "seq": 9,
+      "scenarioRev": 1,
+      "proposalVersion": 2,
+      "tMs": 3600
+    },
+    {
+      "agent": "engine",
+      "phase": "decision",
+      "evidenceIds": [
+        "TRY-POL-2027:§2"
+      ],
+      "eventIds": [
+        "PAY-REL-001",
+        "WIN-CLOSE"
+      ],
+      "objectionAnswered": null,
+      "objectionRaised": null,
+      "changedFields": [],
+      "summary": "RELOCATE: Both plans hold minimum cash. Relocate ends the window $2,000 ahead of Wait after the $70,000 move.",
+      "note": "Ranking computed by the deterministic engine, not by an agent.",
+      "seq": 10,
+      "scenarioRev": 1,
+      "proposalVersion": 2,
+      "tMs": 4000
+    }
+  ],
+  "startedAt": "2026-11-27T22:03:53.494Z"
+}

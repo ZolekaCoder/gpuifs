@@ -1,0 +1,210 @@
+[
+  {
+    "type": "revision",
+    "mode": "replay",
+    "model": "deterministic-replay",
+    "label": "Deposit settles after supplier payment",
+    "edits": [
+      {
+        "rev": 2,
+        "agent": "you",
+        "domain": "input",
+        "objectId": "RCV-DEP-001",
+        "anchor": "RCV-DEP-001:date",
+        "field": "date",
+        "from": "04 Jan · before supplier payment",
+        "to": "04 Jan · after supplier payment",
+        "kind": "changed",
+        "evidenceId": "AMD-LAB-01:§3.1",
+        "label": "Deposit settlement"
+      }
+    ],
+    "woken": [
+      "treasury"
+    ],
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 0
+  },
+  {
+    "type": "accepted",
+    "rev": 2,
+    "agent": "you",
+    "domain": "input",
+    "objectId": "RCV-DEP-001",
+    "anchor": "RCV-DEP-001:date",
+    "field": "date",
+    "from": "04 Jan · before supplier payment",
+    "to": "04 Jan · after supplier payment",
+    "kind": "changed",
+    "evidenceId": "AMD-LAB-01:§3.1",
+    "label": "Deposit settlement",
+    "runId": "rip-2-mwzkg9ha",
+    "t": 0
+  },
+  {
+    "type": "evaluating",
+    "agent": "treasury",
+    "objectId": "PAY-REL-001",
+    "anchor": "PAY-REL-001:headroom",
+    "field": "headroom",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 0
+  },
+  {
+    "type": "finding",
+    "agent": "treasury",
+    "objectId": "PAY-REL-001",
+    "anchor": "PAY-REL-001:headroom",
+    "field": "headroom",
+    "text": "$20,000 below minimum at settlement (intraday)",
+    "evidenceId": "TRY-POL-2027:§2",
+    "severity": "breach",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 2
+  },
+  {
+    "type": "finding",
+    "agent": "treasury",
+    "objectId": "DECISION",
+    "anchor": "DECISION:ranking",
+    "field": "ranking",
+    "text": "Relocate infeasible: Wait wins",
+    "evidenceId": "TRY-POL-2027:§2",
+    "severity": "info",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 2
+  },
+  {
+    "type": "accepted",
+    "rev": 2,
+    "agent": "treasury",
+    "domain": "treasury",
+    "objectId": "PAY-REL-001",
+    "anchor": "PAY-REL-001:headroom",
+    "field": "headroom",
+    "from": "$0",
+    "to": "−$20,000",
+    "kind": "changed",
+    "evidenceId": "TRY-POL-2027:§2",
+    "label": "Headroom after settlement",
+    "runId": "rip-2-mwzkg9ha",
+    "t": 3
+  },
+  {
+    "type": "accepted",
+    "rev": 2,
+    "agent": "treasury",
+    "domain": "treasury",
+    "objectId": "DECISION",
+    "anchor": "DECISION:ranking",
+    "field": "ranking",
+    "from": "RELOCATE",
+    "to": "WAIT",
+    "kind": "changed",
+    "evidenceId": "TRY-POL-2027:§2",
+    "label": "Engine ranking",
+    "runId": "rip-2-mwzkg9ha",
+    "t": 4
+  },
+  {
+    "type": "handoff",
+    "from": {
+      "agent": "treasury",
+      "objectId": "PAY-REL-001",
+      "anchor": "PAY-REL-001:headroom"
+    },
+    "to": {
+      "agent": "lab",
+      "objectId": "RCV-DEP-001",
+      "anchor": "RCV-DEP-001:date"
+    },
+    "reason": "minimum-cash breach → remedy",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 5
+  },
+  {
+    "type": "evaluating",
+    "agent": "lab",
+    "objectId": "RCV-DEP-001",
+    "anchor": "RCV-DEP-001:date",
+    "field": "date",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 5
+  },
+  {
+    "type": "finding",
+    "agent": "lab",
+    "objectId": "RCV-DEP-001",
+    "anchor": "RCV-DEP-001:date",
+    "field": "date",
+    "text": "Proposal: settle the $20,000 prepayment on 04 Jan, before the supplier payment",
+    "evidenceId": "AMD-LAB-01:§3.1",
+    "severity": "info",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 6
+  },
+  {
+    "type": "proposal",
+    "agent": "lab",
+    "objectId": "RCV-DEP-001",
+    "anchor": "RCV-DEP-001:date",
+    "text": "Settle the $20,000 prepayment on 04 Jan, before the supplier payment",
+    "terms": {
+      "placements": [
+        {
+          "rackId": "A5",
+          "bay": "B1"
+        },
+        {
+          "rackId": "A6",
+          "bay": "B2"
+        },
+        {
+          "rackId": "A7",
+          "bay": "B3"
+        },
+        {
+          "rackId": "A8",
+          "bay": "B4"
+        }
+      ],
+      "commissioningLeadDays": 7,
+      "partialAcceptance": true,
+      "depositAmount": 2000000,
+      "depositRefused": false,
+      "depositDay": 0,
+      "depositPosition": "before",
+      "quoteOverride": null,
+      "receiptDays": {}
+    },
+    "outcome": "RELOCATE · +$2,000 vs Wait",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 6
+  },
+  {
+    "type": "settled",
+    "rev": 2,
+    "runId": "rip-2-mwzkg9ha",
+    "t": 6,
+    "decision": "WAIT",
+    "incremental": 200000,
+    "headline": "Deposit settles after supplier payment · $20,000 below minimum at PAY-REL-001, same day · Wait wins: Relocate breaches minimum cash",
+    "acted": [
+      "treasury"
+    ],
+    "checked": [],
+    "idle": [
+      "operations",
+      "procurement",
+      "contracts"
+    ]
+  }
+]

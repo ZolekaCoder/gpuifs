@@ -1,0 +1,193 @@
+{
+  "runId": "run-mwzj3fbc",
+  "mode": "replay",
+  "model": "deterministic-replay",
+  "scenarioRev": 1,
+  "outcome": "QUOTE_REQUIRED",
+  "engineStatus": "QUOTE_REQUIRED",
+  "finalTerms": {
+    "placements": [
+      {
+        "rackId": "A5",
+        "bay": "B1"
+      },
+      {
+        "rackId": "A6",
+        "bay": "B2"
+      }
+    ],
+    "commissioningLeadDays": 7,
+    "partialAcceptance": true,
+    "depositAmount": 0,
+    "depositRefused": false,
+    "depositDay": 0,
+    "depositPosition": "before",
+    "quoteOverride": null,
+    "receiptDays": {}
+  },
+  "records": [
+    {
+      "agent": "operations",
+      "phase": "evidence",
+      "evidenceIds": [
+        "SITE-A-SCH:R1",
+        "SITE-A-SCH:R2",
+        "SITE-A-SCH:R3",
+        "SITE-B-CAP:R2",
+        "QUO-SUP-0147:L1",
+        "QUO-SUP-0147:L3"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Eight racks installed at Site A, unpowered until 01 Feb. A5, A6, A7, A8 movable; bays B1, B2, B3, B4 free at Site B. Four-rack move quoted $70,000, nominal 7-day commissioning.",
+      "eventIds": [],
+      "objectionRaised": null,
+      "seq": 1,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 400
+    },
+    {
+      "agent": "treasury",
+      "phase": "evidence",
+      "evidenceIds": [
+        "TRY-POL-2027:§1",
+        "TRY-POL-2027:§2",
+        "QUO-SUP-0147:L2"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Opening cash $100,000; minimum $50,000 after every settlement. Opening proposal: Cannot evaluate: supplier quote required for a 2-rack lot (QUO-SUP-0147 L2).",
+      "eventIds": [
+        "WIN-OPEN"
+      ],
+      "objectionRaised": null,
+      "seq": 2,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 800
+    },
+    {
+      "agent": "lab",
+      "phase": "evidence",
+      "evidenceIds": [
+        "MSA-CUST-2026:§4.2",
+        "AMD-LAB-01:§2.1",
+        "AMD-LAB-01:§2.3",
+        "AMD-LAB-01:§3.1",
+        "LAB-AUTH-03:R1"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Signed contract bills only after all eight racks are accepted. Unsigned amendment offers $6,000/rack/week on partial acceptance. Prepayment authority $20,000.",
+      "eventIds": [],
+      "objectionRaised": null,
+      "seq": 3,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 1200
+    },
+    {
+      "agent": "operations",
+      "phase": "propose",
+      "evidenceIds": [
+        "QUO-SUP-0147:L2",
+        "SITE-B-CAP:R2"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Move A5, A6 to B1, B2. Supplier quote required for a 2-rack lot; only the four-rack lot is priced.",
+      "eventIds": [
+        "PAY-REL-001",
+        "PHY-MOV-001",
+        "PHY-COM-B01"
+      ],
+      "objectionRaised": null,
+      "seq": 4,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 1600
+    },
+    {
+      "agent": "lab",
+      "phase": "check",
+      "evidenceIds": [
+        "MSA-CUST-2026:§4.2",
+        "AMD-LAB-01:§2.1",
+        "AMD-LAB-01:§2.3"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "signed terms give $0 before full acceptance. With partial acceptance, weeks 2–4 billable: $36,000 early-service charges (pro-rata, 2 of 4 racks).",
+      "eventIds": [
+        "INV-ES-W2",
+        "INV-ES-W3",
+        "INV-ES-W4"
+      ],
+      "objectionRaised": null,
+      "seq": 5,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 2000
+    },
+    {
+      "agent": "operations",
+      "phase": "verify_schedule",
+      "evidenceIds": [
+        "OPS-COMM-07:R1"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Crew plan confirms 7-day commissioning. Schedule unchanged.",
+      "eventIds": [
+        "PHY-COM-B01"
+      ],
+      "objectionRaised": null,
+      "seq": 6,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 2400
+    },
+    {
+      "agent": "treasury",
+      "phase": "evaluate",
+      "evidenceIds": [
+        "TRY-POL-2027:§2",
+        "QUO-SUP-0147:L2"
+      ],
+      "changedFields": [],
+      "objectionAnswered": null,
+      "summary": "Cannot evaluate: supplier quote required for a 2-rack lot (QUO-SUP-0147 L2).",
+      "objectionRaised": "Cannot evaluate: supplier quote required for a 2-rack lot (QUO-SUP-0147 L2).",
+      "eventIds": [
+        "WIN-OPEN",
+        "WIN-CLOSE"
+      ],
+      "seq": 7,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 2800
+    },
+    {
+      "agent": "engine",
+      "phase": "decision",
+      "evidenceIds": [
+        "TRY-POL-2027:§2"
+      ],
+      "eventIds": [
+        "WIN-OPEN",
+        "WIN-CLOSE"
+      ],
+      "objectionAnswered": null,
+      "objectionRaised": null,
+      "changedFields": [],
+      "summary": "QUOTE_REQUIRED: Supplier quote required for a 2-rack lot (QUO-SUP-0147 L2). Ranking withheld until a quote is entered.",
+      "note": "Ranking computed by the deterministic engine, not by an agent.",
+      "seq": 8,
+      "scenarioRev": 1,
+      "proposalVersion": 0,
+      "tMs": 3200
+    }
+  ],
+  "startedAt": "2026-11-27T22:03:53.544Z"
+}
