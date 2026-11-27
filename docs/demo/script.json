@@ -1,0 +1,13 @@
+[
+ {"id":"s1","text":"We hear a lot about the next big AI model. Picture the finance director on the other side of that announcement."},
+ {"id":"s2","text":"The GPUs are ready. The customer is waiting. But power at the data centre is four weeks late."},
+ {"id":"s3","text":"Do you spend seventy thousand dollars to move four racks, or do you wait?", "caption":"Do you spend $70,000 to move four racks, or do you wait?"},
+ {"id":"s4","text":"So we ask the simulator to move four racks. Operations confirms that A5 to A8 can go into Site B's four free bays."},
+ {"id":"s5","text":"Procurement attaches the quote. And Treasury flags a problem: paying it upfront leaves cash twenty thousand dollars below the minimum.", "caption":"Procurement attaches the quote. And Treasury flags a problem: paying it upfront leaves cash $20,000 below the minimum."},
+ {"id":"s6","text":"The signed contract only pays once all eight racks are accepted. So Lab Commercial proposes an amendment: partial acceptance, plus a twenty thousand dollar deposit.", "caption":"The signed contract only pays once all eight racks are accepted. So Lab Commercial proposes an amendment: partial acceptance, plus a $20,000 deposit."},
+ {"id":"s7","text":"Watch the balance. Pay the supplier first, and cash drops to thirty thousand dollars.", "caption":"Watch the balance. Pay the supplier first, and cash drops to $30,000."},
+ {"id":"s8","text":"Receive the deposit first, and the lowest balance is fifty thousand dollars. Exactly what the operator is required to hold.", "caption":"Receive the deposit first, and the lowest balance is $50,000 — exactly what the operator is required to hold."},
+ {"id":"s9","text":"Both versions end the day at fifty thousand dollars. Only one keeps the deal within its terms all day.", "caption":"Both versions end the day at $50,000. Only one keeps the deal within its terms all day."},
+ {"id":"s10","text":"Under the signed terms, wait. If the customer signs the amendment, and the deposit clears before the supplier is paid, relocation finishes two thousand dollars ahead of waiting.", "caption":"Under the signed terms, wait. If the customer signs the amendment and the deposit clears before the supplier is paid, relocation finishes $2,000 ahead of waiting."},
+ {"id":"s11","text":"Now the finance director knows exactly what to negotiate."}
+]

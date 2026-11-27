@@ -1,0 +1,43 @@
+1
+00:00:01,000 --> 00:00:07,170
+We hear a lot about the next big AI model. Picture the finance director on the other side of that announcement.
+
+2
+00:00:07,520 --> 00:00:13,540
+The GPUs are ready. The customer is waiting. But power at the data centre is four weeks late.
+
+3
+00:00:14,040 --> 00:00:18,400
+Do you spend $70,000 to move four racks, or do you wait?
+
+4
+00:00:20,000 --> 00:00:27,760
+So we ask the simulator to move four racks. Operations confirms that A5 to A8 can go into Site B's four free bays.
+
+5
+00:00:28,660 --> 00:00:36,230
+Procurement attaches the quote. And Treasury flags a problem: paying it upfront leaves cash $20,000 below the minimum.
+
+6
+00:00:37,130 --> 00:00:47,180
+The signed contract only pays once all eight racks are accepted. So Lab Commercial proposes an amendment: partial acceptance, plus a $20,000 deposit.
+
+7
+00:00:51,180 --> 00:00:56,620
+Watch the balance. Pay the supplier first, and cash drops to $30,000.
+
+8
+00:00:58,220 --> 00:01:05,750
+Receive the deposit first, and the lowest balance is $50,000 — exactly what the operator is required to hold.
+
+9
+00:01:06,650 --> 00:01:12,530
+Both versions end the day at $50,000. Only one keeps the deal within its terms all day.
+
+10
+00:01:14,130 --> 00:01:24,990
+Under the signed terms, wait. If the customer signs the amendment and the deposit clears before the supplier is paid, relocation finishes $2,000 ahead of waiting.
+
+11
+00:01:25,490 --> 00:01:28,870
+Now the finance director knows exactly what to negotiate.

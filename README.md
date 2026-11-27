@@ -1,5 +1,9 @@
 # GPU Infrastructure Finance Simulator
 
+[![Watch the 91-second demo](docs/demo/demo-still.jpg)](https://github.com/ZolekaCoder/gpuifs/blob/main/docs/demo/gpuifs-demo-captioned.mp4)
+
+**[▶ Watch the 91-second demo](https://github.com/ZolekaCoder/gpuifs/blob/main/docs/demo/gpuifs-demo-captioned.mp4)**: a captioned 1080p recording of the running app, filmed with the deterministic Mozaik replay. It is also available [with a scratch voice track](https://github.com/ZolekaCoder/gpuifs/blob/main/docs/demo/gpuifs-demo-scratch-voice.mp4); the timed captions are in [SRT](docs/demo/gpuifs-demo.srt).
+
 A desktop simulation for the Mozaik multi-agent finance hackathon. A GPU cloud operator's finance director faces a four-week delay in Site A utility power and compares two responses:
 
 - **Wait** for Site A power.

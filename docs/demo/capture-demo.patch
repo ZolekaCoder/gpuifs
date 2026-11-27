@@ -1,0 +1,73 @@
+diff --git a/electron/main.ts b/electron/main.ts
+index 742f503..8320689 100644
+--- a/electron/main.ts
++++ b/electron/main.ts
+@@ -59,7 +59,7 @@ ipcMain.handle('sim:captureFrame', async (_e, name: string) => {
+   if (!win) return;
+   const img = await win.webContents.capturePage();
+   mkdirSync(resolve(captureOut), { recursive: true });
+-  writeFileSync(resolve(captureOut, `${name}.png`), img.toPNG());
++  writeFileSync(resolve(captureOut, name.endsWith('.jpg') ? name : `${name}.png`), name.endsWith('.jpg') ? img.toJPEG(92) : img.toPNG());
+ });
+ ipcMain.on('sim:captureDone', () => { console.log(`capture complete → ${resolve(captureOut)}`); app.quit(); });
+ 
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 61bf9d3..e5b336b 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -43,12 +43,12 @@ export function App() {
+   }, []);
+ 
+   /** Committing an edit creates a revision and starts the affected Mozaik work for it. */
+-  const commit = (terms: Terms, label: string, author?: 'Judge' | 'Agents') => {
++  const commit = (terms: Terms, label: string, author?: 'Judge' | 'Agents', pace?: number) => {
+     const s = stateRef.current;
+     const prev = currentRevision(s);
+     const rev = s.revisions[s.revisions.length - 1].rev + 1;
+     dispatch({ type: 'COMMIT', terms, label, author, local: !bridge });
+-    bridge?.commit({ prevTerms: prev.terms, nextTerms: terms, rev, label, mode: s.runMode }).then((r) => {
++    bridge?.commit({ prevTerms: prev.terms, nextTerms: terms, rev, label, mode: s.runMode, ...(pace ? { replayLatencyMs: pace } : {}) } as any).then((r) => {
+       if ('error' in r) dispatch({ type: 'MSG', msg: { type: 'error', rev, runId: '', message: r.error, t: 0 } });
+     });
+   };
+@@ -59,11 +59,38 @@ export function App() {
+     const { script } = bridge.captureOptions();
+     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+     (async () => {
+-      dispatch({ type: 'LOAD_CASE', caseId: 'deposit-before' });
+-      await wait(400);
++      if (script !== 'demo') { dispatch({ type: 'LOAD_CASE', caseId: 'deposit-before' }); await wait(400); }
+       dispatch({ type: 'SELECT', selection: null });
+       if (script === 'commission') dispatch({ type: 'CLOCK', clock: { day: 7, seq: 10 } });
+       if (script === 'deposit') dispatch({ type: 'CLOCK', clock: { day: 0, seq: 40 } });
++      if (script === 'demo') {
++        // Narrated demo: actions keyed to the voiceover timeline (seconds).
++        const signed = caseById('signed').terms;
++        dispatch({ type: 'COMMIT', terms: { ...cloneTerms(signed), placements: [] }, label: 'Wait for Site A (no relocation)', local: true });
++        dispatch({ type: 'SELECT', selection: null });
++        await wait(1800);
++        dispatch({ type: 'CLOCK', clock: { day: 0, seq: 99 } });
++        const t0 = performance.now();
++        const at = (sec: number, fn: () => void) => setTimeout(fn, sec * 1000 - (performance.now() - t0));
++        const four = { ...cloneTerms(signed) };
++        let proposalTerms: Terms | null = null;
++        at(15.6, () => dispatch({ type: 'AUDIT', open: true, focus: 'QUO-SUP-0147:L1' }));
++        at(19.4, () => dispatch({ type: 'AUDIT', open: false }));
++        at(20.0, () => { dispatch({ type: 'CLOCK', clock: { day: 0, seq: 99 } }); commit(four, 'Move four racks to Site B', 'Judge', 1400); });
++        at(42.0, () => { proposalTerms = stateRef.current.run?.proposal?.terms ?? null; });
++        at(44.5, () => { if (proposalTerms) commit(proposalTerms, 'Lab proposal applied (unsigned amendment)', 'Agents', 350); });
++        at(51.4, () => { const t = currentRevision(stateRef.current).terms; commit({ ...cloneTerms(t), depositPosition: 'after', depositDay: 0 }, 'Supplier paid first', 'Judge', 300); });
++        at(54.6, () => dispatch({ type: 'DISMISS_PROPOSAL' }));
++        at(58.0, () => { const t = currentRevision(stateRef.current).terms; commit({ ...cloneTerms(t), depositPosition: 'before', depositDay: 0 }, 'Deposit received first', 'Judge', 300); });
++        let n = 0;
++        while (performance.now() - t0 < 91_500) {
++          const ms = Math.round(performance.now() - t0);
++          await bridge!.captureFrame(`f_${String(ms).padStart(6, '0')}.jpg`);
++          n++;
++        }
++        bridge!.captureDone();
++        return;
++      }
+       if (script === 'still') { await wait(2500); await bridge!.captureFrame('still'); bridge!.captureDone(); return; }
+       await wait(2600);
+       await bridge!.captureFrame('00-before');
